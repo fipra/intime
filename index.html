@@ -1,33 +1,65 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="it">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Green Ball</title>
-    <style>
-        body {
-            margin: 0;
-            height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            background-color: #f0f0f0;
-            font-family: sans-serif;
-        }
-        .ball {
-            width: 100px;
-            height: 100px;
-            background-color: #2ecc71;
-            border-radius: 50%;
-            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
-            transition: transform 0.3s ease;
-        }
-        .ball:hover {
-            transform: scale(1.1);
-        }
-    </style>
+    <title>In Time - Countdown Timer</title>
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <div class="ball"></div>
+    <div class="container">
+        <div class="input-section" id="inputSection">
+            <h1 class="title">IN TIME</h1>
+            <p class="subtitle">Inserisci la tua data di nascita</p>
+            <div class="input-group">
+                <input type="date" id="birthDate" class="date-input" required>
+                <button id="startButton" class="start-button">AVVIA COUNTDOWN</button>
+            </div>
+            <p class="info">L'orologio calcolerà il tempo rimanente fino a 90 anni</p>
+        </div>
+
+        <div class="countdown-section" id="countdownSection" style="display: none;">
+            <div class="timer-display">
+                <div class="time-unit">
+                    <span class="value" id="years">000</span>
+                    <span class="label">ANNI</span>
+                </div>
+                <div class="separator">:</div>
+                <div class="time-unit">
+                    <span class="value" id="days">000</span>
+                    <span class="label">GIORNI</span>
+                </div>
+                <div class="separator">:</div>
+                <div class="time-unit">
+                    <span class="value" id="hours">00</span>
+                    <span class="label">ORE</span>
+                </div>
+                <div class="separator">:</div>
+                <div class="time-unit">
+                    <span class="value" id="minutes">00</span>
+                    <span class="label">MIN</span>
+                </div>
+                <div class="separator">:</div>
+                <div class="time-unit">
+                    <span class="value" id="seconds">00</span>
+                    <span class="label">SEC</span>
+                </div>
+                <div class="separator">.</div>
+                <div class="time-unit">
+                    <span class="value centesimi" id="centesimi">00</span>
+                    <span class="label">CENTESIMI</span>
+                </div>
+            </div>
+
+            <div class="info-display">
+                <p id="birthInfo"></p>
+                <p id="targetInfo"></p>
+            </div>
+
+            <button id="resetButton" class="reset-button">RESET</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
 </body>
 </html>
